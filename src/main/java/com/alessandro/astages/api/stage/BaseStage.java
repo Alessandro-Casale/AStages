@@ -1,7 +1,8 @@
 package com.alessandro.astages.api.stage;
 
-import com.alessandro.astages.api.nullability.NotNull;
+import com.alessandro.astages.api.exception.SetAttributeNotSupported;
 import com.alessandro.astages.api.nullability.NotNullParamsAndMethodsReturn;
+import com.alessandro.astages.api.nullability.Nullable;
 import com.alessandro.astages.api.stage.event.GrantedEvent;
 import com.alessandro.astages.api.stage.implementation.AGrantable;
 import com.alessandro.astages.api.store.Attribute;
@@ -51,7 +52,7 @@ public abstract class BaseStage<S extends BaseStage<S>> implements AStore<S>, AC
         return attributes.getAttribute(attribute);
     }
 
-    public <T> Component getMessageOrNull(Attribute<Function<T, Component>> attribute, T value) {
+    public <T> @Nullable Component getMessageOrNull(Attribute<Function<T, Component>> attribute, T value) {
         if (isValueNull(attribute)) { return null; }
         var message = attributes.getAttribute(attribute);
 
@@ -76,7 +77,7 @@ public abstract class BaseStage<S extends BaseStage<S>> implements AStore<S>, AC
     }
 
     @Override
-    public @NotNull AttributeStore allowedAttributes() {
+    public AttributeStore allowedAttributes() {
         var defaultAttributes = AttributeStore.builder()
             .addAttribute(StageAttributes.PLAYER_ONLY)
             .addAttribute(StageAttributes.SERVER_ONLY)
@@ -103,6 +104,13 @@ public abstract class BaseStage<S extends BaseStage<S>> implements AStore<S>, AC
             .withSelf(defaultAttributes)
             .withPlugin(AStageManager.ATTACHED_ATTRIBUTES, BaseStage.class)
             .build();
+    }
+
+    @Override
+    public void checkAttribute(Attribute<?> attribute) throws SetAttributeNotSupported {
+        if (!attributes.containsKey(attribute)) {
+            throw new SetAttributeNotSupported(attribute);
+        }
     }
 
     @Override

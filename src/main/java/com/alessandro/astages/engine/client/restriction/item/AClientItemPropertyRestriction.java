@@ -1,5 +1,6 @@
 package com.alessandro.astages.engine.client.restriction.item;
 
+import com.alessandro.astages.api.exception.SetAttributeNotSupported;
 import com.alessandro.astages.api.nullability.NotNullParamsAndMethodsReturn;
 import com.alessandro.astages.api.store.Attribute;
 import com.alessandro.astages.api.store.container.AStore;
@@ -61,6 +62,13 @@ public class AClientItemPropertyRestriction implements AStore<AClientItemPropert
         attributes.setAttribute(attribute, value);
 
         return this;
+    }
+
+    @Override
+    public void checkAttribute(Attribute<?> attribute) throws SetAttributeNotSupported {
+        if (!attributes.containsKey(attribute)) {
+            throw new SetAttributeNotSupported(attribute);
+        }
     }
 
     public String getId() {

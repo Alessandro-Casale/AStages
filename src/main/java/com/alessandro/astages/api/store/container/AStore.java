@@ -1,5 +1,6 @@
 package com.alessandro.astages.api.store.container;
 
+import com.alessandro.astages.api.develop.Info;
 import com.alessandro.astages.api.exception.SetAttributeNotSupported;
 import com.alessandro.astages.api.network.data.RestrictionData;
 import com.alessandro.astages.api.nullability.NotNullParamsAndMethodsReturn;
@@ -25,6 +26,7 @@ public interface AStore<V> {
         return get(attribute) == null;
     }
 
+    @Info("It is highly recommended to override this method to avoid unnecessary object creation!")
     default void checkAttribute(Attribute<?> attribute) throws SetAttributeNotSupported {
         if (!allowedAttributes().containsKey(attribute)) {
             throw new SetAttributeNotSupported(attribute);

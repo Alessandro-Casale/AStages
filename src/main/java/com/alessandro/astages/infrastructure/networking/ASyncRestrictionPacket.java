@@ -8,7 +8,7 @@ import com.alessandro.astages.api.restriction.AClientRestriction;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 @NotNullParamsAndMethodsReturn
-public interface ASyncRestrictionPacket<R extends AClientRestriction<?, ?, ?> & AResettable> extends ARestrictionPacket {
+public interface ASyncRestrictionPacket<R extends AClientRestriction<R, ?, ?> & AResettable> extends ARestrictionPacket {
     AClientMinimalManager<?, ?> manager();
     Class<R> restrictionClass();
     R instantiateRestriction();

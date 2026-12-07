@@ -1,5 +1,6 @@
 package com.alessandro.astages.api.restriction;
 
+import com.alessandro.astages.api.exception.SetAttributeNotSupported;
 import com.alessandro.astages.api.nullability.NotNullParamsAndMethodsReturn;
 import com.alessandro.astages.api.nullability.Nullable;
 import com.alessandro.astages.api.store.ARestrictionResult;
@@ -54,6 +55,13 @@ public abstract class AClientRestriction<R extends AClientRestriction<R, U, V>, 
         return AttributeStore.compose()
             .withPlugin(AClientRestrictionManager.ATTACHED_ATTRIBUTES, AClientRestriction.class)
             .build();
+    }
+
+    @Override
+    public void checkAttribute(Attribute<?> attribute) throws SetAttributeNotSupported {
+        if (!attributes.containsKey(attribute)) {
+            throw new SetAttributeNotSupported(attribute);
+        }
     }
 
     public abstract @Nullable R restrict(U object);

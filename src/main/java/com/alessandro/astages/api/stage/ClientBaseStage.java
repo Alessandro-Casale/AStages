@@ -1,5 +1,6 @@
 package com.alessandro.astages.api.stage;
 
+import com.alessandro.astages.api.exception.SetAttributeNotSupported;
 import com.alessandro.astages.api.nullability.NotNullParamsAndMethodsReturn;
 import com.alessandro.astages.api.store.Attribute;
 import com.alessandro.astages.api.store.container.AStore;
@@ -43,6 +44,13 @@ public abstract class ClientBaseStage<S extends ClientBaseStage<S>> implements A
             .withSelf(defaultAttributes)
             .withPlugin(AClientStageManager.ATTACHED_ATTRIBUTES, ClientBaseStage.class)
             .build();
+    }
+
+    @Override
+    public void checkAttribute(Attribute<?> attribute) throws SetAttributeNotSupported {
+        if (!attributes.containsKey(attribute)) {
+            throw new SetAttributeNotSupported(attribute);
+        }
     }
 
     public String getStage() {
